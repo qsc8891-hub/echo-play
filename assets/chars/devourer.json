@@ -1,8 +1,8 @@
 {
   "character": {
-    "id": "75f3bf91-4c55-4a57-b4ee-59ed8b26e95f",
+    "id": "365ce2f2-6e62-4052-a185-3e7736ac6d60",
     "name": "Idle",
-    "prompt": "colossal clockwork titan king boss, crimson and black iron armor, a giant cracked clock face on the chest glowing red, crown of brass gears, glowing red eyes, huge armored arms",
+    "prompt": "giant time devourer boss, a hulking cosmic beast-knight in dark violet armor covered with glowing cyan star constellations, a huge gaping maw in its chest swirling like a black hole with broken clock hands inside, long silver horns, glowing white eyes, massive clawed arms",
     "size": {
       "width": 128,
       "height": 128
@@ -11,7 +11,7 @@
     "view": "low top-down"
   },
   "spritesheet": {
-    "path": "Echo_Boss_-_Titan-Idle.png",
+    "path": "Echo_Boss_-_Time_Devoure-Idle.png",
     "cell_size": {
       "width": 128,
       "height": 128
@@ -43,7 +43,7 @@
         "type": "animation",
         "frame_count": 6,
         "animation": "walk",
-        "animation_group_id": "95313d5f-cae8-4bbf-b237-2c78b58aa20a",
+        "animation_group_id": "80e0fabf-6c2b-4d24-9345-efad0077ad29",
         "direction": "south"
       },
       {
@@ -51,7 +51,7 @@
         "type": "animation",
         "frame_count": 6,
         "animation": "walk",
-        "animation_group_id": "95313d5f-cae8-4bbf-b237-2c78b58aa20a",
+        "animation_group_id": "80e0fabf-6c2b-4d24-9345-efad0077ad29",
         "direction": "south-east"
       },
       {
@@ -59,7 +59,7 @@
         "type": "animation",
         "frame_count": 6,
         "animation": "walk",
-        "animation_group_id": "95313d5f-cae8-4bbf-b237-2c78b58aa20a",
+        "animation_group_id": "80e0fabf-6c2b-4d24-9345-efad0077ad29",
         "direction": "east"
       },
       {
@@ -67,7 +67,7 @@
         "type": "animation",
         "frame_count": 6,
         "animation": "walk",
-        "animation_group_id": "95313d5f-cae8-4bbf-b237-2c78b58aa20a",
+        "animation_group_id": "80e0fabf-6c2b-4d24-9345-efad0077ad29",
         "direction": "north-east"
       },
       {
@@ -75,7 +75,7 @@
         "type": "animation",
         "frame_count": 6,
         "animation": "walk",
-        "animation_group_id": "95313d5f-cae8-4bbf-b237-2c78b58aa20a",
+        "animation_group_id": "80e0fabf-6c2b-4d24-9345-efad0077ad29",
         "direction": "north"
       },
       {
@@ -83,7 +83,7 @@
         "type": "animation",
         "frame_count": 6,
         "animation": "walk",
-        "animation_group_id": "95313d5f-cae8-4bbf-b237-2c78b58aa20a",
+        "animation_group_id": "80e0fabf-6c2b-4d24-9345-efad0077ad29",
         "direction": "north-west"
       },
       {
@@ -91,7 +91,7 @@
         "type": "animation",
         "frame_count": 6,
         "animation": "walk",
-        "animation_group_id": "95313d5f-cae8-4bbf-b237-2c78b58aa20a",
+        "animation_group_id": "80e0fabf-6c2b-4d24-9345-efad0077ad29",
         "direction": "west"
       },
       {
@@ -99,11 +99,11 @@
         "type": "animation",
         "frame_count": 6,
         "animation": "walk",
-        "animation_group_id": "95313d5f-cae8-4bbf-b237-2c78b58aa20a",
+        "animation_group_id": "80e0fabf-6c2b-4d24-9345-efad0077ad29",
         "direction": "south-west"
       }
     ]
   },
   "export_version": "1.0",
-  "export_date": "2026-12-12T17:27:22.795486+00:00"
+  "export_date": "2026-12-12T19:39:39.509568+00:00"
 }
