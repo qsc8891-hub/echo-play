@@ -1,0 +1,173 @@
+{
+  "character": {
+    "id": "d60ba30c-ce4f-497a-ae3d-5fb653f7681b",
+    "name": "Idle",
+    "prompt": "chibi frost sprite archer monster, small hovering ice imp in a pale blue frosted hood, crystal-shard body glowing light cyan, holding a little bow made of ice, frosty breath, tiny brass clock gear on its chest",
+    "size": {
+      "width": 48,
+      "height": 48
+    },
+    "directions": 8,
+    "view": "low top-down"
+  },
+  "spritesheet": {
+    "path": "Echo_Enemy_-_Frost_Icer-Idle.png",
+    "cell_size": {
+      "width": 80,
+      "height": 80
+    },
+    "sheet_size": {
+      "width": 640,
+      "height": 1360
+    },
+    "columns": 8,
+    "pivot": "cell-center",
+    "rows": [
+      {
+        "row": 0,
+        "type": "rotations",
+        "frame_count": 8,
+        "directions": [
+          "south",
+          "south-east",
+          "east",
+          "north-east",
+          "north",
+          "north-west",
+          "west",
+          "south-west"
+        ]
+      },
+      {
+        "row": 1,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "7a7aaed6-a0c3-47e4-82ed-6ffc000a3a1e",
+        "direction": "south"
+      },
+      {
+        "row": 2,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "7a7aaed6-a0c3-47e4-82ed-6ffc000a3a1e",
+        "direction": "south-east"
+      },
+      {
+        "row": 3,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "7a7aaed6-a0c3-47e4-82ed-6ffc000a3a1e",
+        "direction": "east"
+      },
+      {
+        "row": 4,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "7a7aaed6-a0c3-47e4-82ed-6ffc000a3a1e",
+        "direction": "north-east"
+      },
+      {
+        "row": 5,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "7a7aaed6-a0c3-47e4-82ed-6ffc000a3a1e",
+        "direction": "north"
+      },
+      {
+        "row": 6,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "7a7aaed6-a0c3-47e4-82ed-6ffc000a3a1e",
+        "direction": "north-west"
+      },
+      {
+        "row": 7,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "7a7aaed6-a0c3-47e4-82ed-6ffc000a3a1e",
+        "direction": "west"
+      },
+      {
+        "row": 8,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "7a7aaed6-a0c3-47e4-82ed-6ffc000a3a1e",
+        "direction": "south-west"
+      },
+      {
+        "row": 9,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "attack",
+        "animation_group_id": "8e17197f-2d2b-4835-93f5-283a3fcdc18a",
+        "direction": "south"
+      },
+      {
+        "row": 10,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "attack",
+        "animation_group_id": "8e17197f-2d2b-4835-93f5-283a3fcdc18a",
+        "direction": "south-east"
+      },
+      {
+        "row": 11,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "attack",
+        "animation_group_id": "8e17197f-2d2b-4835-93f5-283a3fcdc18a",
+        "direction": "east"
+      },
+      {
+        "row": 12,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "attack",
+        "animation_group_id": "8e17197f-2d2b-4835-93f5-283a3fcdc18a",
+        "direction": "north-east"
+      },
+      {
+        "row": 13,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "attack",
+        "animation_group_id": "8e17197f-2d2b-4835-93f5-283a3fcdc18a",
+        "direction": "north"
+      },
+      {
+        "row": 14,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "attack",
+        "animation_group_id": "8e17197f-2d2b-4835-93f5-283a3fcdc18a",
+        "direction": "north-west"
+      },
+      {
+        "row": 15,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "attack",
+        "animation_group_id": "8e17197f-2d2b-4835-93f5-283a3fcdc18a",
+        "direction": "west"
+      },
+      {
+        "row": 16,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "attack",
+        "animation_group_id": "8e17197f-2d2b-4835-93f5-283a3fcdc18a",
+        "direction": "south-west"
+      }
+    ]
+  },
+  "export_version": "1.0",
+  "export_date": "2026-12-13T02:21:31.947711+00:00"
+}
