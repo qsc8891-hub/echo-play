@@ -1,0 +1,173 @@
+{
+  "character": {
+    "id": "3d12ea38-99c8-4000-b05d-10e5a2a82703",
+    "name": "Idle",
+    "prompt": "chibi royal herald monster, small masked courtier in a crimson and gold jester-like coat, porcelain mask with a painted clock face, holding a golden trumpet with a hanging banner, glowing gold aura",
+    "size": {
+      "width": 48,
+      "height": 48
+    },
+    "directions": 8,
+    "view": "low top-down"
+  },
+  "spritesheet": {
+    "path": "Echo_Enemy_-_Royal_Heral-Idle.png",
+    "cell_size": {
+      "width": 64,
+      "height": 64
+    },
+    "sheet_size": {
+      "width": 512,
+      "height": 1088
+    },
+    "columns": 8,
+    "pivot": "cell-center",
+    "rows": [
+      {
+        "row": 0,
+        "type": "rotations",
+        "frame_count": 8,
+        "directions": [
+          "south",
+          "south-east",
+          "east",
+          "north-east",
+          "north",
+          "north-west",
+          "west",
+          "south-west"
+        ]
+      },
+      {
+        "row": 1,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "attack",
+        "animation_group_id": "a3aea471-1127-430d-b219-cdc0ba04d04c",
+        "direction": "south"
+      },
+      {
+        "row": 2,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "attack",
+        "animation_group_id": "a3aea471-1127-430d-b219-cdc0ba04d04c",
+        "direction": "south-east"
+      },
+      {
+        "row": 3,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "attack",
+        "animation_group_id": "a3aea471-1127-430d-b219-cdc0ba04d04c",
+        "direction": "east"
+      },
+      {
+        "row": 4,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "attack",
+        "animation_group_id": "a3aea471-1127-430d-b219-cdc0ba04d04c",
+        "direction": "north-east"
+      },
+      {
+        "row": 5,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "attack",
+        "animation_group_id": "a3aea471-1127-430d-b219-cdc0ba04d04c",
+        "direction": "north"
+      },
+      {
+        "row": 6,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "attack",
+        "animation_group_id": "a3aea471-1127-430d-b219-cdc0ba04d04c",
+        "direction": "north-west"
+      },
+      {
+        "row": 7,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "attack",
+        "animation_group_id": "a3aea471-1127-430d-b219-cdc0ba04d04c",
+        "direction": "west"
+      },
+      {
+        "row": 8,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "attack",
+        "animation_group_id": "a3aea471-1127-430d-b219-cdc0ba04d04c",
+        "direction": "south-west"
+      },
+      {
+        "row": 9,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "f0a12695-a7cc-4b6a-ab09-977a07e7fa55",
+        "direction": "south"
+      },
+      {
+        "row": 10,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "f0a12695-a7cc-4b6a-ab09-977a07e7fa55",
+        "direction": "south-east"
+      },
+      {
+        "row": 11,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "f0a12695-a7cc-4b6a-ab09-977a07e7fa55",
+        "direction": "east"
+      },
+      {
+        "row": 12,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "f0a12695-a7cc-4b6a-ab09-977a07e7fa55",
+        "direction": "north-east"
+      },
+      {
+        "row": 13,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "f0a12695-a7cc-4b6a-ab09-977a07e7fa55",
+        "direction": "north"
+      },
+      {
+        "row": 14,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "f0a12695-a7cc-4b6a-ab09-977a07e7fa55",
+        "direction": "north-west"
+      },
+      {
+        "row": 15,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "f0a12695-a7cc-4b6a-ab09-977a07e7fa55",
+        "direction": "west"
+      },
+      {
+        "row": 16,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "f0a12695-a7cc-4b6a-ab09-977a07e7fa55",
+        "direction": "south-west"
+      }
+    ]
+  },
+  "export_version": "1.0",
+  "export_date": "2026-12-13T02:46:37.097172+00:00"
+}
