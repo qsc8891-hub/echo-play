@@ -1,8 +1,8 @@
 {
   "character": {
-    "id": "1b02f66b-c42d-4e6d-a34d-206d1360d0a5",
-    "name": "Chrono",
-    "prompt": "chibi time knight hero, short hooded cloak in deep navy blue with a glowing cyan clock emblem on the chest, glowing cyan eyes under the hood, holding a staff topped with a floating glowing purple hourglass, purple scarf, light armor",
+    "id": "ca4b5f14-91b3-4615-a1f0-f8f7642b839c",
+    "name": "Chrono2",
+    "prompt": "chibi time knight hero, short hooded cloak in deep navy blue with a glowing cyan clock emblem on the chest, glowing cyan eyes under the hood, golden staff topped with a glowing cyan clock face held in the right hand, deep navy blue scarf with a thin cyan trim, light armor, deep navy blue belt cloth with a thin cyan trim",
     "size": {
       "width": 64,
       "height": 64
@@ -11,14 +11,14 @@
     "view": "low top-down"
   },
   "spritesheet": {
-    "path": "Echo_Hero_-_Lancer-Chrono.png",
+    "path": "Echo_Hero_-_Lancer-Chrono2.png",
     "cell_size": {
-      "width": 92,
-      "height": 92
+      "width": 96,
+      "height": 96
     },
     "sheet_size": {
-      "width": 736,
-      "height": 1564
+      "width": 768,
+      "height": 1632
     },
     "columns": 8,
     "pivot": "cell-center",
@@ -43,7 +43,7 @@
         "type": "animation",
         "frame_count": 7,
         "animation": "attack",
-        "animation_group_id": "ada32190-3ad7-4c60-ae22-e6e9c74f444c",
+        "animation_group_id": "28e785b0-f1e4-488f-87db-7c0f85eeeb9e",
         "direction": "south"
       },
       {
@@ -51,7 +51,7 @@
         "type": "animation",
         "frame_count": 7,
         "animation": "attack",
-        "animation_group_id": "ada32190-3ad7-4c60-ae22-e6e9c74f444c",
+        "animation_group_id": "28e785b0-f1e4-488f-87db-7c0f85eeeb9e",
         "direction": "south-east"
       },
       {
@@ -59,7 +59,7 @@
         "type": "animation",
         "frame_count": 7,
         "animation": "attack",
-        "animation_group_id": "ada32190-3ad7-4c60-ae22-e6e9c74f444c",
+        "animation_group_id": "28e785b0-f1e4-488f-87db-7c0f85eeeb9e",
         "direction": "east"
       },
       {
@@ -67,7 +67,7 @@
         "type": "animation",
         "frame_count": 7,
         "animation": "attack",
-        "animation_group_id": "ada32190-3ad7-4c60-ae22-e6e9c74f444c",
+        "animation_group_id": "28e785b0-f1e4-488f-87db-7c0f85eeeb9e",
         "direction": "north-east"
       },
       {
@@ -75,7 +75,7 @@
         "type": "animation",
         "frame_count": 7,
         "animation": "attack",
-        "animation_group_id": "ada32190-3ad7-4c60-ae22-e6e9c74f444c",
+        "animation_group_id": "28e785b0-f1e4-488f-87db-7c0f85eeeb9e",
         "direction": "north"
       },
       {
@@ -83,7 +83,7 @@
         "type": "animation",
         "frame_count": 7,
         "animation": "attack",
-        "animation_group_id": "ada32190-3ad7-4c60-ae22-e6e9c74f444c",
+        "animation_group_id": "28e785b0-f1e4-488f-87db-7c0f85eeeb9e",
         "direction": "north-west"
       },
       {
@@ -91,7 +91,7 @@
         "type": "animation",
         "frame_count": 7,
         "animation": "attack",
-        "animation_group_id": "ada32190-3ad7-4c60-ae22-e6e9c74f444c",
+        "animation_group_id": "28e785b0-f1e4-488f-87db-7c0f85eeeb9e",
         "direction": "west"
       },
       {
@@ -99,7 +99,7 @@
         "type": "animation",
         "frame_count": 7,
         "animation": "attack",
-        "animation_group_id": "ada32190-3ad7-4c60-ae22-e6e9c74f444c",
+        "animation_group_id": "28e785b0-f1e4-488f-87db-7c0f85eeeb9e",
         "direction": "south-west"
       },
       {
@@ -107,7 +107,7 @@
         "type": "animation",
         "frame_count": 6,
         "animation": "run",
-        "animation_group_id": "b1f16c58-0ca2-411b-8111-5d346eb9bcb7",
+        "animation_group_id": "ae4a314e-6f48-4212-a1e9-77969f6ec14e",
         "direction": "south"
       },
       {
@@ -115,7 +115,7 @@
         "type": "animation",
         "frame_count": 6,
         "animation": "run",
-        "animation_group_id": "b1f16c58-0ca2-411b-8111-5d346eb9bcb7",
+        "animation_group_id": "ae4a314e-6f48-4212-a1e9-77969f6ec14e",
         "direction": "south-east"
       },
       {
@@ -123,7 +123,7 @@
         "type": "animation",
         "frame_count": 6,
         "animation": "run",
-        "animation_group_id": "b1f16c58-0ca2-411b-8111-5d346eb9bcb7",
+        "animation_group_id": "ae4a314e-6f48-4212-a1e9-77969f6ec14e",
         "direction": "east"
       },
       {
@@ -131,7 +131,7 @@
         "type": "animation",
         "frame_count": 6,
         "animation": "run",
-        "animation_group_id": "b1f16c58-0ca2-411b-8111-5d346eb9bcb7",
+        "animation_group_id": "ae4a314e-6f48-4212-a1e9-77969f6ec14e",
         "direction": "north-east"
       },
       {
@@ -139,7 +139,7 @@
         "type": "animation",
         "frame_count": 6,
         "animation": "run",
-        "animation_group_id": "b1f16c58-0ca2-411b-8111-5d346eb9bcb7",
+        "animation_group_id": "ae4a314e-6f48-4212-a1e9-77969f6ec14e",
         "direction": "north"
       },
       {
@@ -147,7 +147,7 @@
         "type": "animation",
         "frame_count": 6,
         "animation": "run",
-        "animation_group_id": "b1f16c58-0ca2-411b-8111-5d346eb9bcb7",
+        "animation_group_id": "ae4a314e-6f48-4212-a1e9-77969f6ec14e",
         "direction": "north-west"
       },
       {
@@ -155,7 +155,7 @@
         "type": "animation",
         "frame_count": 6,
         "animation": "run",
-        "animation_group_id": "b1f16c58-0ca2-411b-8111-5d346eb9bcb7",
+        "animation_group_id": "ae4a314e-6f48-4212-a1e9-77969f6ec14e",
         "direction": "west"
       },
       {
@@ -163,11 +163,11 @@
         "type": "animation",
         "frame_count": 6,
         "animation": "run",
-        "animation_group_id": "b1f16c58-0ca2-411b-8111-5d346eb9bcb7",
+        "animation_group_id": "ae4a314e-6f48-4212-a1e9-77969f6ec14e",
         "direction": "south-west"
       }
     ]
   },
   "export_version": "1.0",
-  "export_date": "2026-12-12T17:59:32.792346+00:00"
+  "export_date": "2026-12-15T16:37:39.138520+00:00"
 }
