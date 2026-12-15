@@ -1,0 +1,173 @@
+{
+  "character": {
+    "id": "da60f3b8-82df-4ac9-9601-b51cee9144a2",
+    "name": "Lancer3",
+    "prompt": "chibi time knight hero, short hooded cloak in deep navy blue with a glowing cyan clock emblem on the chest, glowing cyan eyes under the hood, a plain long spear with a wooden shaft and simple steel spearhead in the right hand, bare left hand, deep navy blue scarf with a thin cyan trim, light armor, deep navy blue belt cloth with a thin cyan trim",
+    "size": {
+      "width": 64,
+      "height": 64
+    },
+    "directions": 8,
+    "view": "low top-down"
+  },
+  "spritesheet": {
+    "path": "Echo_Hero_-_Lancer-Lancer3.png",
+    "cell_size": {
+      "width": 96,
+      "height": 96
+    },
+    "sheet_size": {
+      "width": 768,
+      "height": 1632
+    },
+    "columns": 8,
+    "pivot": "cell-center",
+    "rows": [
+      {
+        "row": 0,
+        "type": "rotations",
+        "frame_count": 8,
+        "directions": [
+          "south",
+          "south-east",
+          "east",
+          "north-east",
+          "north",
+          "north-west",
+          "west",
+          "south-west"
+        ]
+      },
+      {
+        "row": 1,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "run",
+        "animation_group_id": "56e0fbd0-0cd9-4203-ba73-f5b89ad93f17",
+        "direction": "south"
+      },
+      {
+        "row": 2,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "run",
+        "animation_group_id": "56e0fbd0-0cd9-4203-ba73-f5b89ad93f17",
+        "direction": "south-east"
+      },
+      {
+        "row": 3,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "run",
+        "animation_group_id": "56e0fbd0-0cd9-4203-ba73-f5b89ad93f17",
+        "direction": "east"
+      },
+      {
+        "row": 4,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "run",
+        "animation_group_id": "56e0fbd0-0cd9-4203-ba73-f5b89ad93f17",
+        "direction": "north-east"
+      },
+      {
+        "row": 5,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "run",
+        "animation_group_id": "56e0fbd0-0cd9-4203-ba73-f5b89ad93f17",
+        "direction": "north"
+      },
+      {
+        "row": 6,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "f25ad6ff-d860-43d0-8def-aa4a6f0ccae3",
+        "direction": "south"
+      },
+      {
+        "row": 7,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "f25ad6ff-d860-43d0-8def-aa4a6f0ccae3",
+        "direction": "south-east"
+      },
+      {
+        "row": 8,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "f25ad6ff-d860-43d0-8def-aa4a6f0ccae3",
+        "direction": "east"
+      },
+      {
+        "row": 9,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "f25ad6ff-d860-43d0-8def-aa4a6f0ccae3",
+        "direction": "north-east"
+      },
+      {
+        "row": 10,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "f25ad6ff-d860-43d0-8def-aa4a6f0ccae3",
+        "direction": "north"
+      },
+      {
+        "row": 11,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "run",
+        "animation_group_id": "56e0fbd0-0cd9-4203-ba73-f5b89ad93f17",
+        "direction": "west"
+      },
+      {
+        "row": 12,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "run",
+        "animation_group_id": "56e0fbd0-0cd9-4203-ba73-f5b89ad93f17",
+        "direction": "south-west"
+      },
+      {
+        "row": 13,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "run",
+        "animation_group_id": "56e0fbd0-0cd9-4203-ba73-f5b89ad93f17",
+        "direction": "north-west"
+      },
+      {
+        "row": 14,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "f25ad6ff-d860-43d0-8def-aa4a6f0ccae3",
+        "direction": "west"
+      },
+      {
+        "row": 15,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "f25ad6ff-d860-43d0-8def-aa4a6f0ccae3",
+        "direction": "south-west"
+      },
+      {
+        "row": 16,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "f25ad6ff-d860-43d0-8def-aa4a6f0ccae3",
+        "direction": "north-west"
+      }
+    ]
+  },
+  "export_version": "1.0",
+  "export_date": "2026-12-15T21:58:07.510213+00:00"
+}
