@@ -10,24 +10,34 @@
   .heroes { display: flex; flex-wrap: wrap; gap: 4px; }
   .heroes button { flex: 1 0 calc(16.6% - 4px); padding: 6px 0; border: 1px solid #3a4266; background: #1d2135; color: #cfd6ff; border-radius: 6px; font-size: 12px; }
   .heroes button.on { background: #f08a24; color: #1a0f00; border-color: #f08a24; font-weight: 700; }
-  .bar { display: flex; gap: 6px; margin-top: 6px; align-items: center; font-size: 12px; }
-  .bar button { padding: 6px 10px; border: 1px solid #3a4266; background: #1d2135; color: #cfd6ff; border-radius: 6px; }
+  .heroes button.has-old { border-color: #6fd0e0; }
+  .bar { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; align-items: center; font-size: 12px; }
+  .bar button { padding: 6px 9px; border: 1px solid #3a4266; background: #1d2135; color: #cfd6ff; border-radius: 6px; font-size: 12px; }
   .bar button.on { background: #2a6a7a; color: #fff; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px; max-width: 480px; margin: 0 auto; }
+  .bar button.cmp.on { background: #f0c040; color: #1a1200; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px; max-width: 520px; margin: 0 auto; }
   .cell { background: #232842; border-radius: 6px; text-align: center; padding-bottom: 4px; }
+  .pair { display: flex; }
+  .pair div { flex: 1; min-width: 0; }
+  .pair div + div { border-left: 1px dashed #4a5280; }
   .cell canvas { width: 100%; image-rendering: pixelated; display: block; }
-  .cell span { font-size: 11px; color: #9aa4d0; }
-  .mid { display: flex; align-items: center; justify-content: center; font-size: 13px; color: #ffd25a; font-weight: 700; }
+  .cell span { font-size: 10px; color: #9aa4d0; display: block; }
+  .tag { font-size: 10px; font-weight: 700; }
+  .tag.now { color: #ffb060; }
+  .tag.old { color: #6fd0e0; }
+  .mid { display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 13px; color: #ffd25a; font-weight: 700; gap: 4px; }
+  .mid small { font-size: 10px; color: #9aa4d0; font-weight: 400; }
 </style>
 </head>
 <body>
 <header>
   <div class="heroes" id="heroes"></div>
   <div class="bar">
+    <button id="cmp" class="cmp">예전과 비교</button>
     <button id="spd">느리게</button>
     <button id="stp">한 칸씩</button>
-    <span id="skins"></span>
   </div>
+  <div class="bar" id="skins"></div>
 </header>
 <div class="grid" id="grid"></div>
 <script>
@@ -37,10 +47,12 @@ const HEROES = [
   ['assassin', '암살자', 32], ['healer', '치유사', 26], ['charger', '돌격병', 30], ['hammer', '망치병', 22], ['sniper', '저격수', 24], ['pyro', '화염술사', 26],
   ['engineer', '포탑공', 28], ['chain', '사슬술사', 28], ['card', '카드술사', 30], ['warden', '결계사', 26], ['bard', '음유시인', 26], ['mirror', '거울술사', 28],
 ];
-// 화면 3x3: 가운데는 이름
+// 다시 그리기 전 그림이 남아 있는 영웅
+const OLD = new Set(['blade', 'archer', 'guard', 'bomber', 'chrono', 'lancer', 'assassin', 'healer']);
 const LAYOUT = ['north-west', 'north', 'north-east', 'west', null, 'east', 'south-west', 'south', 'south-east'];
 const NAME = { north: '위', south: '아래', east: '오른쪽', west: '왼쪽', 'north-east': '오른쪽 위', 'north-west': '왼쪽 위', 'south-east': '오른쪽 아래', 'south-west': '왼쪽 아래' };
-let cur = null, slow = false, step = false, stepN = 0;
+const BOX = 96; // 칸 크기가 달라도 같은 배율로 보이게 96 캔버스 가운데에 그린다
+let cur = null, slow = false, step = false, stepN = 0, skin = '', cmp = false;
 const views = [];
 const hb = document.getElementById('heroes');
 HEROES.forEach(([k, n]) => {
@@ -48,15 +60,15 @@ HEROES.forEach(([k, n]) => {
   b.textContent = n;
   b.onclick = () => load(k);
   b.dataset.k = k;
+  if (OLD.has(k)) b.classList.add('has-old');
   hb.appendChild(b);
 });
+document.getElementById('cmp').onclick = (e) => { cmp = !cmp; e.target.classList.toggle('on', cmp); if (cur) load(cur); };
 document.getElementById('spd').onclick = (e) => { slow = !slow; e.target.classList.toggle('on', slow); };
 document.getElementById('stp').onclick = (e) => {
   if (!step) { step = true; e.target.classList.add('on'); e.target.textContent = '다음 칸'; stepN = 0; }
   else stepN++;
 };
-// 겉옷(아바타) 보기
-let skin = '';
 const sk = document.getElementById('skins');
 [['', '기본'], ['crimson', '진홍'], ['frost', '서리'], ['gold', '황금'], ['shadow', '그림자']].forEach(([id, n]) => {
   const b = document.createElement('button');
@@ -65,16 +77,12 @@ const sk = document.getElementById('skins');
   b.onclick = () => { skin = id; [...sk.children].forEach((x) => x.classList.toggle('on', x === b)); if (cur) load(cur); };
   sk.appendChild(b);
 });
-sk.style.display = 'flex'; sk.style.gap = '4px';
-async function load(k) {
-  cur = k;
-  [...hb.children].forEach((b) => b.classList.toggle('on', b.dataset.k === k));
-  let dir = skin ? `assets/chars/av/${skin}` : 'assets/chars';
-  let js = await fetch(`${dir}/${k}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  if (!js) { dir = 'assets/chars'; js = await fetch(`${dir}/${k}.json`).then((r) => r.json()); }
-  const img = await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.src = `${dir}/${k}.png`; });
-  if (cur !== k) return;
-  const s = js.spritesheet, S = s.cell_size.width, C = s.columns;
+async function sheet(dir, k) {
+  const js = await fetch(`${dir}/${k}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!js) return null;
+  const img = await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = `${dir}/${k}.png`; });
+  if (!img) return null;
+  const s = js.spritesheet;
   const strike = new Set(s.rows.filter((r) => (r.animation || '').startsWith('strike')).map((r) => r.direction));
   const rows = {};
   for (const r of s.rows) {
@@ -82,44 +90,67 @@ async function load(k) {
     const a = r.animation || '';
     if (a.startsWith('strike') || (a === 'attack' && !strike.has(r.direction))) rows[r.direction] = r;
   }
-  const fps = HEROES.find((h) => h[0] === k)[2];
+  return { img, rows, S: s.cell_size.width, C: s.columns };
+}
+async function load(k) {
+  cur = k;
+  [...hb.children].forEach((b) => b.classList.toggle('on', b.dataset.k === k));
+  const now = (skin && await sheet(`assets/chars/av/${skin}`, k)) || await sheet('assets/chars', k);
+  const old = cmp && OLD.has(k) ? await sheet('assets/chars/old', k) : null;
+  if (cur !== k) return;
+  const hero = HEROES.find((h) => h[0] === k);
   const g = document.getElementById('grid');
   g.innerHTML = '';
   views.length = 0;
   for (const d of LAYOUT) {
     const cell = document.createElement('div');
-    if (!d) { cell.className = 'cell mid'; cell.textContent = HEROES.find((h) => h[0] === k)[1]; g.appendChild(cell); continue; }
+    if (!d) {
+      cell.className = 'cell mid';
+      cell.innerHTML = `${hero[1]}${cmp ? (old ? '<small>왼쪽 지금, 오른쪽 예전</small>' : '<small>예전 그림 없음</small>') : ''}`;
+      g.appendChild(cell);
+      continue;
+    }
     cell.className = 'cell';
-    const cv = document.createElement('canvas');
-    cv.width = S; cv.height = S;
+    const pair = document.createElement('div');
+    pair.className = 'pair';
+    const srcs = old ? [['now', '지금', now], ['old', '예전', old]] : [['now', '', now]];
+    for (const [cls, tag, sh] of srcs) {
+      const box = document.createElement('div');
+      if (tag) { const t = document.createElement('div'); t.className = `tag ${cls}`; t.textContent = tag; box.appendChild(t); }
+      const cv = document.createElement('canvas');
+      cv.width = BOX; cv.height = BOX;
+      box.appendChild(cv);
+      pair.appendChild(box);
+      views.push({ cv, sh, r: sh.rows[d], fps: hero[2] });
+    }
     const lb = document.createElement('span');
-    cell.append(cv, lb);
+    lb.textContent = NAME[d];
+    cell.append(pair, lb);
     g.appendChild(cell);
-    const r = rows[d];
-    views.push({ cv, lb, r, d, S, C, img, fps });
   }
   stepN = 0;
 }
-let t0 = performance.now();
+const t0 = performance.now();
 function tick(now) {
   const t = (now - t0) / 1000;
   for (const v of views) {
     const ctx = v.cv.getContext('2d');
-    ctx.clearRect(0, 0, v.S, v.S);
-    if (!v.r) { v.lb.textContent = `${NAME[v.d]}: 없음`; continue; }
+    ctx.clearRect(0, 0, BOX, BOX);
+    if (!v.r) continue;
     const n = v.r.frame_count - 1; // 첫 칸 빼고
+    const fps = v.fps * (slow ? 0.25 : 1);
     let f;
     if (step) f = 1 + (stepN % n);
     else {
       // 공격 한 번 + 0.4초 쉼 (원래 자세)
-      const len = n / (v.fps * (slow ? 0.25 : 1)) + 0.4;
-      const p = t % len;
-      const i = Math.floor(p * v.fps * (slow ? 0.25 : 1));
+      const p = t % (n / fps + 0.4);
+      const i = Math.floor(p * fps);
       f = i < n ? 1 + i : 0;
     }
-    const c = v.r.row * v.C + f;
-    ctx.drawImage(v.img, (c % v.C) * v.S, Math.floor(c / v.C) * v.S, v.S, v.S, 0, 0, v.S, v.S);
-    v.lb.textContent = `${NAME[v.d]} ${f}/${n}`;
+    const { img, S, C } = v.sh;
+    const c = v.r.row * C + f;
+    const o = Math.round((BOX - S) / 2);
+    ctx.drawImage(img, (c % C) * S, Math.floor(c / C) * S, S, S, o, o, S, S);
   }
   requestAnimationFrame(tick);
 }
