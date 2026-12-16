@@ -18,7 +18,7 @@
     },
     "sheet_size": {
       "width": 768,
-      "height": 1632
+      "height": 1728
     },
     "columns": 8,
     "pivot": "cell-center",
@@ -165,9 +165,17 @@
         "animation": "attack",
         "animation_group_id": "8f21880f-3598-4843-afc7-e2b24f963aa9",
         "direction": "south-west"
+      },
+      {
+        "row": 17,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "strike",
+        "animation_group_id": "ee5cbc1f-7cf8-4c91-a23d-7a3f5a6a01aa",
+        "direction": "south-east"
       }
     ]
   },
   "export_version": "1.0",
-  "export_date": "2026-12-15T16:37:22.120024+00:00"
+  "export_date": "2026-12-16T05:12:39.417901+00:00"
 }

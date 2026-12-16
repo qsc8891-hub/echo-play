@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>에코 동작 점검</title>
+<style>
+  body { margin: 0; background: #12141f; color: #e8ecff; font-family: system-ui, sans-serif; }
+  header { position: sticky; top: 0; background: #12141f; padding: 8px 6px 4px; z-index: 2; }
+  .heroes { display: flex; flex-wrap: wrap; gap: 4px; }
+  .heroes button { flex: 1 0 calc(16.6% - 4px); padding: 6px 0; border: 1px solid #3a4266; background: #1d2135; color: #cfd6ff; border-radius: 6px; font-size: 12px; }
+  .heroes button.on { background: #f08a24; color: #1a0f00; border-color: #f08a24; font-weight: 700; }
+  .bar { display: flex; gap: 6px; margin-top: 6px; align-items: center; font-size: 12px; }
+  .bar button { padding: 6px 10px; border: 1px solid #3a4266; background: #1d2135; color: #cfd6ff; border-radius: 6px; }
+  .bar button.on { background: #2a6a7a; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px; max-width: 480px; margin: 0 auto; }
+  .cell { background: #232842; border-radius: 6px; text-align: center; padding-bottom: 4px; }
+  .cell canvas { width: 100%; image-rendering: pixelated; display: block; }
+  .cell span { font-size: 11px; color: #9aa4d0; }
+  .mid { display: flex; align-items: center; justify-content: center; font-size: 13px; color: #ffd25a; font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <div class="heroes" id="heroes"></div>
+  <div class="bar">
+    <button id="spd">느리게</button>
+    <button id="stp">한 칸씩</button>
+    <span id="skins"></span>
+  </div>
+</header>
+<div class="grid" id="grid"></div>
+<script>
+// 게임과 같은 규칙: strike 줄이 있는 방향은 그걸 쓰고, 첫 칸(원래 자세)은 빼고 재생
+const HEROES = [
+  ['blade', '검사', 30], ['archer', '궁수', 30], ['guard', '방패병', 25], ['bomber', '폭탄병', 28], ['chrono', '빙결술사', 30], ['lancer', '창술사', 31],
+  ['assassin', '암살자', 32], ['healer', '치유사', 26], ['charger', '돌격병', 30], ['hammer', '망치병', 22], ['sniper', '저격수', 24], ['pyro', '화염술사', 26],
+  ['engineer', '포탑공', 28], ['chain', '사슬술사', 28], ['card', '카드술사', 30], ['warden', '결계사', 26], ['bard', '음유시인', 26], ['mirror', '거울술사', 28],
+];
+// 화면 3x3: 가운데는 이름
+const LAYOUT = ['north-west', 'north', 'north-east', 'west', null, 'east', 'south-west', 'south', 'south-east'];
+const NAME = { north: '위', south: '아래', east: '오른쪽', west: '왼쪽', 'north-east': '오른쪽 위', 'north-west': '왼쪽 위', 'south-east': '오른쪽 아래', 'south-west': '왼쪽 아래' };
+let cur = null, slow = false, step = false, stepN = 0;
+const views = [];
+const hb = document.getElementById('heroes');
+HEROES.forEach(([k, n]) => {
+  const b = document.createElement('button');
+  b.textContent = n;
+  b.onclick = () => load(k);
+  b.dataset.k = k;
+  hb.appendChild(b);
+});
+document.getElementById('spd').onclick = (e) => { slow = !slow; e.target.classList.toggle('on', slow); };
+document.getElementById('stp').onclick = (e) => {
+  if (!step) { step = true; e.target.classList.add('on'); e.target.textContent = '다음 칸'; stepN = 0; }
+  else stepN++;
+};
+// 겉옷(아바타) 보기
+let skin = '';
+const sk = document.getElementById('skins');
+[['', '기본'], ['crimson', '진홍'], ['frost', '서리'], ['gold', '황금'], ['shadow', '그림자']].forEach(([id, n]) => {
+  const b = document.createElement('button');
+  b.textContent = n;
+  b.classList.toggle('on', id === skin);
+  b.onclick = () => { skin = id; [...sk.children].forEach((x) => x.classList.toggle('on', x === b)); if (cur) load(cur); };
+  sk.appendChild(b);
+});
+sk.style.display = 'flex'; sk.style.gap = '4px';
+async function load(k) {
+  cur = k;
+  [...hb.children].forEach((b) => b.classList.toggle('on', b.dataset.k === k));
+  let dir = skin ? `assets/chars/av/${skin}` : 'assets/chars';
+  let js = await fetch(`${dir}/${k}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!js) { dir = 'assets/chars'; js = await fetch(`${dir}/${k}.json`).then((r) => r.json()); }
+  const img = await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.src = `${dir}/${k}.png`; });
+  if (cur !== k) return;
+  const s = js.spritesheet, S = s.cell_size.width, C = s.columns;
+  const strike = new Set(s.rows.filter((r) => (r.animation || '').startsWith('strike')).map((r) => r.direction));
+  const rows = {};
+  for (const r of s.rows) {
+    if (r.type !== 'animation') continue;
+    const a = r.animation || '';
+    if (a.startsWith('strike') || (a === 'attack' && !strike.has(r.direction))) rows[r.direction] = r;
+  }
+  const fps = HEROES.find((h) => h[0] === k)[2];
+  const g = document.getElementById('grid');
+  g.innerHTML = '';
+  views.length = 0;
+  for (const d of LAYOUT) {
+    const cell = document.createElement('div');
+    if (!d) { cell.className = 'cell mid'; cell.textContent = HEROES.find((h) => h[0] === k)[1]; g.appendChild(cell); continue; }
+    cell.className = 'cell';
+    const cv = document.createElement('canvas');
+    cv.width = S; cv.height = S;
+    const lb = document.createElement('span');
+    cell.append(cv, lb);
+    g.appendChild(cell);
+    const r = rows[d];
+    views.push({ cv, lb, r, d, S, C, img, fps });
+  }
+  stepN = 0;
+}
+let t0 = performance.now();
+function tick(now) {
+  const t = (now - t0) / 1000;
+  for (const v of views) {
+    const ctx = v.cv.getContext('2d');
+    ctx.clearRect(0, 0, v.S, v.S);
+    if (!v.r) { v.lb.textContent = `${NAME[v.d]}: 없음`; continue; }
+    const n = v.r.frame_count - 1; // 첫 칸 빼고
+    let f;
+    if (step) f = 1 + (stepN % n);
+    else {
+      // 공격 한 번 + 0.4초 쉼 (원래 자세)
+      const len = n / (v.fps * (slow ? 0.25 : 1)) + 0.4;
+      const p = t % len;
+      const i = Math.floor(p * v.fps * (slow ? 0.25 : 1));
+      f = i < n ? 1 + i : 0;
+    }
+    const c = v.r.row * v.C + f;
+    ctx.drawImage(v.img, (c % v.C) * v.S, Math.floor(c / v.C) * v.S, v.S, v.S, 0, 0, v.S, v.S);
+    v.lb.textContent = `${NAME[v.d]} ${f}/${n}`;
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+load('blade');
+</script>
+</body>
+</html>

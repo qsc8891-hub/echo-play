@@ -18,7 +18,7 @@
     },
     "sheet_size": {
       "width": 768,
-      "height": 1632
+      "height": 1728
     },
     "columns": 8,
     "pivot": "cell-center",
@@ -106,9 +106,9 @@
         "row": 9,
         "type": "animation",
         "frame_count": 7,
-        "animation": "attack",
-        "animation_group_id": "eb7253bb-60e5-4e37-a0db-67f0bcd74202",
-        "direction": "south"
+        "animation": "strike",
+        "animation_group_id": "66774dd6-a0cb-496a-a5e7-a54e7635cb75",
+        "direction": "north-west"
       },
       {
         "row": 10,
@@ -116,7 +116,7 @@
         "frame_count": 7,
         "animation": "attack",
         "animation_group_id": "eb7253bb-60e5-4e37-a0db-67f0bcd74202",
-        "direction": "south-east"
+        "direction": "south"
       },
       {
         "row": 11,
@@ -124,7 +124,7 @@
         "frame_count": 7,
         "animation": "attack",
         "animation_group_id": "eb7253bb-60e5-4e37-a0db-67f0bcd74202",
-        "direction": "east"
+        "direction": "south-east"
       },
       {
         "row": 12,
@@ -132,7 +132,7 @@
         "frame_count": 7,
         "animation": "attack",
         "animation_group_id": "eb7253bb-60e5-4e37-a0db-67f0bcd74202",
-        "direction": "north-east"
+        "direction": "east"
       },
       {
         "row": 13,
@@ -140,7 +140,7 @@
         "frame_count": 7,
         "animation": "attack",
         "animation_group_id": "eb7253bb-60e5-4e37-a0db-67f0bcd74202",
-        "direction": "north"
+        "direction": "north-east"
       },
       {
         "row": 14,
@@ -148,7 +148,7 @@
         "frame_count": 7,
         "animation": "attack",
         "animation_group_id": "eb7253bb-60e5-4e37-a0db-67f0bcd74202",
-        "direction": "north-west"
+        "direction": "north"
       },
       {
         "row": 15,
@@ -156,10 +156,18 @@
         "frame_count": 7,
         "animation": "attack",
         "animation_group_id": "eb7253bb-60e5-4e37-a0db-67f0bcd74202",
-        "direction": "west"
+        "direction": "north-west"
       },
       {
         "row": 16,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "eb7253bb-60e5-4e37-a0db-67f0bcd74202",
+        "direction": "west"
+      },
+      {
+        "row": 17,
         "type": "animation",
         "frame_count": 7,
         "animation": "attack",
@@ -169,5 +177,5 @@
     ]
   },
   "export_version": "1.0",
-  "export_date": "2026-12-15T16:37:50.268553+00:00"
+  "export_date": "2026-12-16T05:12:59.532952+00:00"
 }
