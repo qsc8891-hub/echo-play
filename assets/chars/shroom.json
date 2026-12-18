@@ -1,0 +1,173 @@
+{
+  "character": {
+    "id": "0802c206-ad77-4fd1-92bd-5e8fd5b18752",
+    "name": "Idle",
+    "prompt": "chibi walking mushroom monster, big red mushroom cap with purple spots, pale stubby body with tiny arms and legs, angry glowing yellow eyes under the cap, green spore puffs around it",
+    "size": {
+      "width": 80,
+      "height": 80
+    },
+    "directions": 8,
+    "view": "low top-down"
+  },
+  "spritesheet": {
+    "path": "act1_shroom-Idle.png",
+    "cell_size": {
+      "width": 112,
+      "height": 112
+    },
+    "sheet_size": {
+      "width": 896,
+      "height": 1904
+    },
+    "columns": 8,
+    "pivot": "cell-center",
+    "rows": [
+      {
+        "row": 0,
+        "type": "rotations",
+        "frame_count": 8,
+        "directions": [
+          "south",
+          "south-east",
+          "east",
+          "north-east",
+          "north",
+          "north-west",
+          "west",
+          "south-west"
+        ]
+      },
+      {
+        "row": 1,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "0b856f5c-950c-4974-b6a0-cfc2ec1b1d5d",
+        "direction": "south"
+      },
+      {
+        "row": 2,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "0b856f5c-950c-4974-b6a0-cfc2ec1b1d5d",
+        "direction": "south-east"
+      },
+      {
+        "row": 3,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "0b856f5c-950c-4974-b6a0-cfc2ec1b1d5d",
+        "direction": "east"
+      },
+      {
+        "row": 4,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "0b856f5c-950c-4974-b6a0-cfc2ec1b1d5d",
+        "direction": "north-east"
+      },
+      {
+        "row": 5,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "0b856f5c-950c-4974-b6a0-cfc2ec1b1d5d",
+        "direction": "north"
+      },
+      {
+        "row": 6,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "d7350b1b-a304-4dde-b0ae-2e2970336532",
+        "direction": "south"
+      },
+      {
+        "row": 7,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "d7350b1b-a304-4dde-b0ae-2e2970336532",
+        "direction": "south-east"
+      },
+      {
+        "row": 8,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "d7350b1b-a304-4dde-b0ae-2e2970336532",
+        "direction": "east"
+      },
+      {
+        "row": 9,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "d7350b1b-a304-4dde-b0ae-2e2970336532",
+        "direction": "north-east"
+      },
+      {
+        "row": 10,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "d7350b1b-a304-4dde-b0ae-2e2970336532",
+        "direction": "north"
+      },
+      {
+        "row": 11,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "0b856f5c-950c-4974-b6a0-cfc2ec1b1d5d",
+        "direction": "west"
+      },
+      {
+        "row": 12,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "0b856f5c-950c-4974-b6a0-cfc2ec1b1d5d",
+        "direction": "south-west"
+      },
+      {
+        "row": 13,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "0b856f5c-950c-4974-b6a0-cfc2ec1b1d5d",
+        "direction": "north-west"
+      },
+      {
+        "row": 14,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "d7350b1b-a304-4dde-b0ae-2e2970336532",
+        "direction": "west"
+      },
+      {
+        "row": 15,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "d7350b1b-a304-4dde-b0ae-2e2970336532",
+        "direction": "south-west"
+      },
+      {
+        "row": 16,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "d7350b1b-a304-4dde-b0ae-2e2970336532",
+        "direction": "north-west"
+      }
+    ]
+  },
+  "export_version": "1.0",
+  "export_date": "2026-12-18T17:17:41.580316+00:00"
+}

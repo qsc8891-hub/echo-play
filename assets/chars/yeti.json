@@ -1,24 +1,24 @@
 {
   "character": {
-    "id": "a71d58be-d6a9-44e8-a2d6-bd83983b2edb",
+    "id": "ec75cb12-6bfc-4aeb-bd2e-a74ee7a92a40",
     "name": "Idle",
-    "prompt": "chibi frost yeti brute monster, big hunched body of shaggy white fur with icicles hanging from its arms, huge heavy fists encased in blue ice, glowing pale cyan eyes, a cracked frozen brass clock embedded in its back",
+    "prompt": "huge hulking white furred yeti monster, long shaggy frosty fur, icicles hanging from its arms, enormous fists for ground slams, pale blue skin face with angry glowing ice blue eyes, curved horns",
     "size": {
-      "width": 64,
-      "height": 64
+      "width": 144,
+      "height": 144
     },
     "directions": 8,
     "view": "low top-down"
   },
   "spritesheet": {
-    "path": "Echo_Enemy_-_Frost_Yeti-Idle.png",
+    "path": "act1_yeti-Idle.png",
     "cell_size": {
-      "width": 96,
-      "height": 96
+      "width": 208,
+      "height": 208
     },
     "sheet_size": {
-      "width": 768,
-      "height": 1632
+      "width": 1664,
+      "height": 3536
     },
     "columns": 8,
     "pivot": "cell-center",
@@ -42,132 +42,132 @@
         "row": 1,
         "type": "animation",
         "frame_count": 6,
-        "animation": "attack",
-        "animation_group_id": "3345db2f-cafa-44f0-b3fa-98fa8ecd416f",
+        "animation": "walk",
+        "animation_group_id": "6055ef0d-987b-4dd4-9c6f-83c104175738",
         "direction": "south"
       },
       {
         "row": 2,
         "type": "animation",
         "frame_count": 6,
-        "animation": "attack",
-        "animation_group_id": "3345db2f-cafa-44f0-b3fa-98fa8ecd416f",
+        "animation": "walk",
+        "animation_group_id": "6055ef0d-987b-4dd4-9c6f-83c104175738",
         "direction": "south-east"
       },
       {
         "row": 3,
         "type": "animation",
         "frame_count": 6,
-        "animation": "attack",
-        "animation_group_id": "3345db2f-cafa-44f0-b3fa-98fa8ecd416f",
+        "animation": "walk",
+        "animation_group_id": "6055ef0d-987b-4dd4-9c6f-83c104175738",
         "direction": "east"
       },
       {
         "row": 4,
         "type": "animation",
         "frame_count": 6,
-        "animation": "attack",
-        "animation_group_id": "3345db2f-cafa-44f0-b3fa-98fa8ecd416f",
+        "animation": "walk",
+        "animation_group_id": "6055ef0d-987b-4dd4-9c6f-83c104175738",
         "direction": "north-east"
       },
       {
         "row": 5,
         "type": "animation",
         "frame_count": 6,
-        "animation": "attack",
-        "animation_group_id": "3345db2f-cafa-44f0-b3fa-98fa8ecd416f",
+        "animation": "walk",
+        "animation_group_id": "6055ef0d-987b-4dd4-9c6f-83c104175738",
         "direction": "north"
       },
       {
         "row": 6,
         "type": "animation",
-        "frame_count": 6,
+        "frame_count": 7,
         "animation": "attack",
-        "animation_group_id": "3345db2f-cafa-44f0-b3fa-98fa8ecd416f",
-        "direction": "north-west"
+        "animation_group_id": "b6c86a39-dfe8-455c-b6d5-40201cd061e2",
+        "direction": "south"
       },
       {
         "row": 7,
         "type": "animation",
-        "frame_count": 6,
+        "frame_count": 7,
         "animation": "attack",
-        "animation_group_id": "3345db2f-cafa-44f0-b3fa-98fa8ecd416f",
-        "direction": "west"
+        "animation_group_id": "b6c86a39-dfe8-455c-b6d5-40201cd061e2",
+        "direction": "south-east"
       },
       {
         "row": 8,
         "type": "animation",
-        "frame_count": 6,
+        "frame_count": 7,
         "animation": "attack",
-        "animation_group_id": "3345db2f-cafa-44f0-b3fa-98fa8ecd416f",
-        "direction": "south-west"
+        "animation_group_id": "b6c86a39-dfe8-455c-b6d5-40201cd061e2",
+        "direction": "east"
       },
       {
         "row": 9,
         "type": "animation",
-        "frame_count": 6,
-        "animation": "walk",
-        "animation_group_id": "ce76c15e-3e81-4280-87d6-3a3a2fb066bb",
-        "direction": "south"
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "b6c86a39-dfe8-455c-b6d5-40201cd061e2",
+        "direction": "north-east"
       },
       {
         "row": 10,
         "type": "animation",
-        "frame_count": 6,
-        "animation": "walk",
-        "animation_group_id": "ce76c15e-3e81-4280-87d6-3a3a2fb066bb",
-        "direction": "south-east"
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "b6c86a39-dfe8-455c-b6d5-40201cd061e2",
+        "direction": "north"
       },
       {
         "row": 11,
         "type": "animation",
         "frame_count": 6,
         "animation": "walk",
-        "animation_group_id": "ce76c15e-3e81-4280-87d6-3a3a2fb066bb",
-        "direction": "east"
+        "animation_group_id": "6055ef0d-987b-4dd4-9c6f-83c104175738",
+        "direction": "west"
       },
       {
         "row": 12,
         "type": "animation",
         "frame_count": 6,
         "animation": "walk",
-        "animation_group_id": "ce76c15e-3e81-4280-87d6-3a3a2fb066bb",
-        "direction": "north-east"
+        "animation_group_id": "6055ef0d-987b-4dd4-9c6f-83c104175738",
+        "direction": "south-west"
       },
       {
         "row": 13,
         "type": "animation",
         "frame_count": 6,
         "animation": "walk",
-        "animation_group_id": "ce76c15e-3e81-4280-87d6-3a3a2fb066bb",
-        "direction": "north"
+        "animation_group_id": "6055ef0d-987b-4dd4-9c6f-83c104175738",
+        "direction": "north-west"
       },
       {
         "row": 14,
         "type": "animation",
-        "frame_count": 6,
-        "animation": "walk",
-        "animation_group_id": "ce76c15e-3e81-4280-87d6-3a3a2fb066bb",
-        "direction": "north-west"
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "b6c86a39-dfe8-455c-b6d5-40201cd061e2",
+        "direction": "west"
       },
       {
         "row": 15,
         "type": "animation",
-        "frame_count": 6,
-        "animation": "walk",
-        "animation_group_id": "ce76c15e-3e81-4280-87d6-3a3a2fb066bb",
-        "direction": "west"
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "b6c86a39-dfe8-455c-b6d5-40201cd061e2",
+        "direction": "south-west"
       },
       {
         "row": 16,
         "type": "animation",
-        "frame_count": 6,
-        "animation": "walk",
-        "animation_group_id": "ce76c15e-3e81-4280-87d6-3a3a2fb066bb",
-        "direction": "south-west"
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "b6c86a39-dfe8-455c-b6d5-40201cd061e2",
+        "direction": "north-west"
       }
     ]
   },
   "export_version": "1.0",
-  "export_date": "2026-12-13T02:21:46.796867+00:00"
+  "export_date": "2026-12-18T17:24:22.352378+00:00"
 }

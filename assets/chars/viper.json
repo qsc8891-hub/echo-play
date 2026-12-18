@@ -1,0 +1,173 @@
+{
+  "character": {
+    "id": "9acceec3-90a0-46f8-9142-5b5b69676041",
+    "name": "Idle",
+    "prompt": "chibi viper shaman monster, snake-headed humanoid with a cobra hood, green and yellow scales, tattered desert robe, holding a bone staff, venom dripping from its fangs, glowing green eyes",
+    "size": {
+      "width": 80,
+      "height": 80
+    },
+    "directions": 8,
+    "view": "low top-down"
+  },
+  "spritesheet": {
+    "path": "act1_viper-Idle.png",
+    "cell_size": {
+      "width": 112,
+      "height": 112
+    },
+    "sheet_size": {
+      "width": 896,
+      "height": 1904
+    },
+    "columns": 8,
+    "pivot": "cell-center",
+    "rows": [
+      {
+        "row": 0,
+        "type": "rotations",
+        "frame_count": 8,
+        "directions": [
+          "south",
+          "south-east",
+          "east",
+          "north-east",
+          "north",
+          "north-west",
+          "west",
+          "south-west"
+        ]
+      },
+      {
+        "row": 1,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "653cff50-3b4a-4d61-b628-730cd1d4237b",
+        "direction": "south"
+      },
+      {
+        "row": 2,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "653cff50-3b4a-4d61-b628-730cd1d4237b",
+        "direction": "south-east"
+      },
+      {
+        "row": 3,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "653cff50-3b4a-4d61-b628-730cd1d4237b",
+        "direction": "east"
+      },
+      {
+        "row": 4,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "653cff50-3b4a-4d61-b628-730cd1d4237b",
+        "direction": "north-east"
+      },
+      {
+        "row": 5,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "653cff50-3b4a-4d61-b628-730cd1d4237b",
+        "direction": "north"
+      },
+      {
+        "row": 6,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "e4b5338d-afcd-4658-956d-32d835f17e55",
+        "direction": "south"
+      },
+      {
+        "row": 7,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "e4b5338d-afcd-4658-956d-32d835f17e55",
+        "direction": "south-east"
+      },
+      {
+        "row": 8,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "e4b5338d-afcd-4658-956d-32d835f17e55",
+        "direction": "east"
+      },
+      {
+        "row": 9,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "e4b5338d-afcd-4658-956d-32d835f17e55",
+        "direction": "north-east"
+      },
+      {
+        "row": 10,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "e4b5338d-afcd-4658-956d-32d835f17e55",
+        "direction": "north"
+      },
+      {
+        "row": 11,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "e4b5338d-afcd-4658-956d-32d835f17e55",
+        "direction": "west"
+      },
+      {
+        "row": 12,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "e4b5338d-afcd-4658-956d-32d835f17e55",
+        "direction": "south-west"
+      },
+      {
+        "row": 13,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "e4b5338d-afcd-4658-956d-32d835f17e55",
+        "direction": "north-west"
+      },
+      {
+        "row": 14,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "653cff50-3b4a-4d61-b628-730cd1d4237b",
+        "direction": "west"
+      },
+      {
+        "row": 15,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "653cff50-3b4a-4d61-b628-730cd1d4237b",
+        "direction": "south-west"
+      },
+      {
+        "row": 16,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "653cff50-3b4a-4d61-b628-730cd1d4237b",
+        "direction": "north-west"
+      }
+    ]
+  },
+  "export_version": "1.0",
+  "export_date": "2026-12-18T17:18:01.707707+00:00"
+}

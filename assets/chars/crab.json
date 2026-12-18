@@ -1,0 +1,173 @@
+{
+  "character": {
+    "id": "c2d7dc41-79f6-457e-9a14-2c9a9d81dab6",
+    "name": "Idle",
+    "prompt": "huge hulking crab man warrior standing upright, thick red armored crab shell body, two enormous pincer claws instead of hands, barnacles and seaweed on its shell, small black eyes on stalks",
+    "size": {
+      "width": 144,
+      "height": 144
+    },
+    "directions": 8,
+    "view": "low top-down"
+  },
+  "spritesheet": {
+    "path": "act1_crab-Idle.png",
+    "cell_size": {
+      "width": 192,
+      "height": 192
+    },
+    "sheet_size": {
+      "width": 1536,
+      "height": 3264
+    },
+    "columns": 8,
+    "pivot": "cell-center",
+    "rows": [
+      {
+        "row": 0,
+        "type": "rotations",
+        "frame_count": 8,
+        "directions": [
+          "south",
+          "south-east",
+          "east",
+          "north-east",
+          "north",
+          "north-west",
+          "west",
+          "south-west"
+        ]
+      },
+      {
+        "row": 1,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "68e3e5c6-2253-4d54-8e19-e01bf01d6045",
+        "direction": "south"
+      },
+      {
+        "row": 2,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "68e3e5c6-2253-4d54-8e19-e01bf01d6045",
+        "direction": "south-east"
+      },
+      {
+        "row": 3,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "68e3e5c6-2253-4d54-8e19-e01bf01d6045",
+        "direction": "east"
+      },
+      {
+        "row": 4,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "68e3e5c6-2253-4d54-8e19-e01bf01d6045",
+        "direction": "north-east"
+      },
+      {
+        "row": 5,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "68e3e5c6-2253-4d54-8e19-e01bf01d6045",
+        "direction": "north"
+      },
+      {
+        "row": 6,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "7a8789f0-461c-4c30-8aef-5deb8ad1816c",
+        "direction": "south"
+      },
+      {
+        "row": 7,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "7a8789f0-461c-4c30-8aef-5deb8ad1816c",
+        "direction": "south-east"
+      },
+      {
+        "row": 8,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "7a8789f0-461c-4c30-8aef-5deb8ad1816c",
+        "direction": "east"
+      },
+      {
+        "row": 9,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "7a8789f0-461c-4c30-8aef-5deb8ad1816c",
+        "direction": "north-east"
+      },
+      {
+        "row": 10,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "7a8789f0-461c-4c30-8aef-5deb8ad1816c",
+        "direction": "north"
+      },
+      {
+        "row": 11,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "68e3e5c6-2253-4d54-8e19-e01bf01d6045",
+        "direction": "west"
+      },
+      {
+        "row": 12,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "68e3e5c6-2253-4d54-8e19-e01bf01d6045",
+        "direction": "south-west"
+      },
+      {
+        "row": 13,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "walk",
+        "animation_group_id": "68e3e5c6-2253-4d54-8e19-e01bf01d6045",
+        "direction": "north-west"
+      },
+      {
+        "row": 14,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "7a8789f0-461c-4c30-8aef-5deb8ad1816c",
+        "direction": "west"
+      },
+      {
+        "row": 15,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "7a8789f0-461c-4c30-8aef-5deb8ad1816c",
+        "direction": "south-west"
+      },
+      {
+        "row": 16,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "attack",
+        "animation_group_id": "7a8789f0-461c-4c30-8aef-5deb8ad1816c",
+        "direction": "north-west"
+      }
+    ]
+  },
+  "export_version": "1.0",
+  "export_date": "2026-12-18T17:24:49.091503+00:00"
+}
