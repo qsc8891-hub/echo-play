@@ -1,0 +1,173 @@
+{
+  "character": {
+    "id": "89815876-773d-4971-ab5a-492c8e356a23",
+    "name": "Idle",
+    "prompt": "small copper beetle pet, shiny copper shell with brass rivets, one stubby horn, six short legs, glowing teal eyes",
+    "size": {
+      "width": 64,
+      "height": 64
+    },
+    "directions": 8,
+    "view": "low top-down"
+  },
+  "spritesheet": {
+    "path": "pet_copper_beetle-Idle.png",
+    "cell_size": {
+      "width": 68,
+      "height": 68
+    },
+    "sheet_size": {
+      "width": 544,
+      "height": 1156
+    },
+    "columns": 8,
+    "pivot": "cell-center",
+    "rows": [
+      {
+        "row": 0,
+        "type": "rotations",
+        "frame_count": 8,
+        "directions": [
+          "south",
+          "south-east",
+          "east",
+          "north-east",
+          "north",
+          "north-west",
+          "west",
+          "south-west"
+        ]
+      },
+      {
+        "row": 1,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "strike",
+        "animation_group_id": "02c2d562-1306-4bca-9e7a-298840aecd90",
+        "direction": "south"
+      },
+      {
+        "row": 2,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "strike",
+        "animation_group_id": "02c2d562-1306-4bca-9e7a-298840aecd90",
+        "direction": "south-east"
+      },
+      {
+        "row": 3,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "strike",
+        "animation_group_id": "02c2d562-1306-4bca-9e7a-298840aecd90",
+        "direction": "east"
+      },
+      {
+        "row": 4,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "strike",
+        "animation_group_id": "02c2d562-1306-4bca-9e7a-298840aecd90",
+        "direction": "north-east"
+      },
+      {
+        "row": 5,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "strike",
+        "animation_group_id": "02c2d562-1306-4bca-9e7a-298840aecd90",
+        "direction": "north"
+      },
+      {
+        "row": 6,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "strike",
+        "animation_group_id": "02c2d562-1306-4bca-9e7a-298840aecd90",
+        "direction": "north-west"
+      },
+      {
+        "row": 7,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "strike",
+        "animation_group_id": "02c2d562-1306-4bca-9e7a-298840aecd90",
+        "direction": "west"
+      },
+      {
+        "row": 8,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "strike",
+        "animation_group_id": "02c2d562-1306-4bca-9e7a-298840aecd90",
+        "direction": "south-west"
+      },
+      {
+        "row": 9,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "run",
+        "animation_group_id": "ae053b4e-d9a0-4e1c-a805-ed1eae1148c6",
+        "direction": "south"
+      },
+      {
+        "row": 10,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "run",
+        "animation_group_id": "ae053b4e-d9a0-4e1c-a805-ed1eae1148c6",
+        "direction": "south-east"
+      },
+      {
+        "row": 11,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "run",
+        "animation_group_id": "ae053b4e-d9a0-4e1c-a805-ed1eae1148c6",
+        "direction": "east"
+      },
+      {
+        "row": 12,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "run",
+        "animation_group_id": "ae053b4e-d9a0-4e1c-a805-ed1eae1148c6",
+        "direction": "north-east"
+      },
+      {
+        "row": 13,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "run",
+        "animation_group_id": "ae053b4e-d9a0-4e1c-a805-ed1eae1148c6",
+        "direction": "north"
+      },
+      {
+        "row": 14,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "run",
+        "animation_group_id": "ae053b4e-d9a0-4e1c-a805-ed1eae1148c6",
+        "direction": "north-west"
+      },
+      {
+        "row": 15,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "run",
+        "animation_group_id": "ae053b4e-d9a0-4e1c-a805-ed1eae1148c6",
+        "direction": "west"
+      },
+      {
+        "row": 16,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "run",
+        "animation_group_id": "ae053b4e-d9a0-4e1c-a805-ed1eae1148c6",
+        "direction": "south-west"
+      }
+    ]
+  },
+  "export_version": "1.0",
+  "export_date": "2026-12-18T13:47:08.838690+00:00"
+}

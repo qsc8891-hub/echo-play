@@ -1,0 +1,173 @@
+{
+  "character": {
+    "id": "12c6d098-433e-41db-8b46-ef21767a26df",
+    "name": "Idle",
+    "prompt": "small clockwork fox pet on four legs, body of polished brass and copper plates, glowing cyan gear on its back, wind-up key on its side, bushy copper tail, cute fantasy companion",
+    "size": {
+      "width": 64,
+      "height": 64
+    },
+    "directions": 8,
+    "view": "low top-down"
+  },
+  "spritesheet": {
+    "path": "pet_clockwork_fox_pro-Idle.png",
+    "cell_size": {
+      "width": 96,
+      "height": 96
+    },
+    "sheet_size": {
+      "width": 768,
+      "height": 1632
+    },
+    "columns": 8,
+    "pivot": "cell-center",
+    "rows": [
+      {
+        "row": 0,
+        "type": "rotations",
+        "frame_count": 8,
+        "directions": [
+          "south",
+          "south-east",
+          "east",
+          "north-east",
+          "north",
+          "north-west",
+          "west",
+          "south-west"
+        ]
+      },
+      {
+        "row": 1,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "run",
+        "animation_group_id": "584041d4-a325-4878-b742-ad5edcd1e5d9",
+        "direction": "south"
+      },
+      {
+        "row": 2,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "run",
+        "animation_group_id": "584041d4-a325-4878-b742-ad5edcd1e5d9",
+        "direction": "south-east"
+      },
+      {
+        "row": 3,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "run",
+        "animation_group_id": "584041d4-a325-4878-b742-ad5edcd1e5d9",
+        "direction": "east"
+      },
+      {
+        "row": 4,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "run",
+        "animation_group_id": "584041d4-a325-4878-b742-ad5edcd1e5d9",
+        "direction": "north-east"
+      },
+      {
+        "row": 5,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "run",
+        "animation_group_id": "584041d4-a325-4878-b742-ad5edcd1e5d9",
+        "direction": "north"
+      },
+      {
+        "row": 6,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "run",
+        "animation_group_id": "584041d4-a325-4878-b742-ad5edcd1e5d9",
+        "direction": "north-west"
+      },
+      {
+        "row": 7,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "run",
+        "animation_group_id": "584041d4-a325-4878-b742-ad5edcd1e5d9",
+        "direction": "west"
+      },
+      {
+        "row": 8,
+        "type": "animation",
+        "frame_count": 6,
+        "animation": "run",
+        "animation_group_id": "584041d4-a325-4878-b742-ad5edcd1e5d9",
+        "direction": "south-west"
+      },
+      {
+        "row": 9,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "strike",
+        "animation_group_id": "5f26a07e-a573-4085-bd8b-b882cf717b1a",
+        "direction": "south"
+      },
+      {
+        "row": 10,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "strike",
+        "animation_group_id": "5f26a07e-a573-4085-bd8b-b882cf717b1a",
+        "direction": "south-east"
+      },
+      {
+        "row": 11,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "strike",
+        "animation_group_id": "5f26a07e-a573-4085-bd8b-b882cf717b1a",
+        "direction": "east"
+      },
+      {
+        "row": 12,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "strike",
+        "animation_group_id": "5f26a07e-a573-4085-bd8b-b882cf717b1a",
+        "direction": "north-east"
+      },
+      {
+        "row": 13,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "strike",
+        "animation_group_id": "5f26a07e-a573-4085-bd8b-b882cf717b1a",
+        "direction": "north"
+      },
+      {
+        "row": 14,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "strike",
+        "animation_group_id": "5f26a07e-a573-4085-bd8b-b882cf717b1a",
+        "direction": "north-west"
+      },
+      {
+        "row": 15,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "strike",
+        "animation_group_id": "5f26a07e-a573-4085-bd8b-b882cf717b1a",
+        "direction": "west"
+      },
+      {
+        "row": 16,
+        "type": "animation",
+        "frame_count": 7,
+        "animation": "strike",
+        "animation_group_id": "5f26a07e-a573-4085-bd8b-b882cf717b1a",
+        "direction": "south-west"
+      }
+    ]
+  },
+  "export_version": "1.0",
+  "export_date": "2026-12-18T13:31:06.675259+00:00"
+}
