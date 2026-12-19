@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>rig</title>
+<style>body{background:#556;margin:0;font:12px sans-serif;color:#fff}canvas{background:#8a9;image-rendering:auto;margin:4px}</style></head>
+<body>
+<div id="info">loading</div>
+<canvas id="view" width="448" height="448"></canvas>
+<canvas id="labels" width="627" height="627"></canvas>
+<script>
+// ChatGPT 그림 한 장을 격자 메시로 나눠 뼈대로 움직이는 시험 (왼쪽을 보는 그림 기준, 원본 1254px 좌표)
+const SRC = 'blade_src.png';
+const G = 14; // 격자 간격 (원본 px)
+
+// ---- 부위 다각형 (위에 있는 것이 먼저 잡힌다) ----
+const REGIONS = [
+  ['sword', [[60,1205],[165,1230],[335,960],[400,895],[405,830],[320,775],[240,805],[215,870],[245,925]]],
+  ['foreR', [[285,700],[445,700],[450,875],[395,880],[330,860],[280,800]]],
+  ['upperR', [[325,535],[495,535],[500,705],[320,705]]],
+  ['armL', [[735,660],[880,660],[895,915],[735,915]]],
+  ['head', [[270,0],[960,0],[960,520],[730,560],[700,600],[480,600],[470,540],[270,540]]],
+  ['cape', [[700,560],[1140,520],[1140,1020],[880,1020],[880,650],[705,625]]],
+  ['shinL', [[330,1010],[560,1010],[560,1260],[330,1260]]],
+  ['thighL', [[340,905],[560,905],[560,1010],[340,1010]]],
+  ['shinR', [[560,1010],[840,1010],[840,1260],[560,1260]]],
+  ['thighR', [[560,905],[840,905],[840,1010],[560,1010]]],
+  ['torso', [[-50,-50],[1320,-50],[1320,1320],[-50,1320]]],
+];
+// 뼈: 부모, 관절 위치, 그리는 순서 (작을수록 뒤)
+const BONES = {
+  root:   { parent: null,     pivot: [580, 900], z: -1 },
+  torso:  { parent: 'root',   pivot: [580, 900], z: 3 },
+  head:   { parent: 'torso',  pivot: [600, 590], z: 5 },
+  cape:   { parent: 'torso',  pivot: [700, 610], z: 0 },
+  upperR: { parent: 'torso',  pivot: [455, 600], z: 6 },
+  foreR:  { parent: 'upperR', pivot: [395, 735], z: 7 },
+  sword:  { parent: 'foreR',  pivot: [370, 815], z: 8 },
+  armL:   { parent: 'torso',  pivot: [765, 700], z: 4 },
+  thighL: { parent: 'root',   pivot: [470, 900], z: 2 },
+  shinL:  { parent: 'thighL', pivot: [455, 1010], z: 2 },
+  thighR: { parent: 'root',   pivot: [650, 900], z: 1 },
+  shinR:  { parent: 'thighR', pivot: [705, 1010], z: 1 },
+};
+// 부드럽게 이어 붙일 짝 (나머지는 잘린 채로 따로 움직인다)
+const JOIN = [['torso','head'],['torso','cape'],['torso','armL'],['torso','thighL'],['torso','thighR'],
+  ['thighL','shinL'],['thighR','shinR'],['upperR','foreR'],['head','cape']];
+const joined = (a, b) => a === b || JOIN.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+// 칼 든 팔이 들리면 드러나는 어깨 자리를 메우는 천 조각 (몸통에 붙음)
+const PATCH = [[440,560],[500,560],[505,700],[470,760],[430,720]];
+
+function inPoly(p, poly) {
+  let c = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+    if ((yi > p[1]) !== (yj > p[1]) && p[0] < ((xj - xi) * (p[1] - yi)) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+const regionOf = (p) => REGIONS.find(([, poly]) => inPoly(p, poly))[0];
+
+let img, W, H, alpha, verts, tris, cols, rows;
+
+function cutBackground(im) {
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height;
+  const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+  const d = x.getImageData(0, 0, c.width, c.height); const p = d.data;
+  const w = c.width, h = c.height, bg = [p[0], p[1], p[2]];
+  const seen = new Uint8Array(w * h); const st = [];
+  for (let i = 0; i < w; i++) { st.push(i, (h - 1) * w + i); }
+  for (let j = 0; j < h; j++) { st.push(j * w, j * w + w - 1); }
+  while (st.length) {
+    const k = st.pop(); if (seen[k]) continue;
+    const o = k * 4; if (Math.abs(p[o] - bg[0]) + Math.abs(p[o + 1] - bg[1]) + Math.abs(p[o + 2] - bg[2]) > 60) continue;
+    seen[k] = 1; p[o + 3] = 0;
+    const xx = k % w, yy = (k / w) | 0;
+    if (xx > 0) st.push(k - 1); if (xx < w - 1) st.push(k + 1); if (yy > 0) st.push(k - w); if (yy < h - 1) st.push(k + w);
+  }
+  // 가장자리 회색 번짐을 줄인다: 투명 옆 밝은 회색 픽셀은 반투명
+  for (let k = 0; k < w * h; k++) {
+    if (seen[k]) continue; const xx = k % w, yy = (k / w) | 0; const o = k * 4;
+    const nb = (xx > 0 && seen[k - 1]) || (xx < w - 1 && seen[k + 1]) || (yy > 0 && seen[k - w]) || (yy < h - 1 && seen[k + w]);
+    if (nb && p[o] > 150 && Math.abs(p[o] - p[o + 2]) < 20) p[o + 3] = 90;
+  }
+  x.putImageData(d, 0, 0); alpha = seen; return c;
+}
+
+function buildMesh() {
+  cols = Math.ceil(W / G) + 1; rows = Math.ceil(H / G) + 1;
+  const names = Object.keys(BONES).filter((b) => b !== 'root');
+  verts = [];
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    const p = [i * G, j * G]; const r = regionOf(p);
+    const w = {}; names.forEach((n) => (w[n] = 0)); w[r] = 1; verts.push({ p, w });
+  }
+  // 이웃끼리 무게를 섞어 관절을 부드럽게 (8번)
+  for (let it = 0; it < 8; it++) {
+    const nw = verts.map((v, k) => {
+      const i = k % cols, j = (k / cols) | 0; const acc = { ...v.w }; let n = 1;
+      for (const [di, dj] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+        const ii = i + di, jj = j + dj; if (ii < 0 || jj < 0 || ii >= cols || jj >= rows) continue;
+        const u = verts[jj * cols + ii].w; for (const b in u) acc[b] += u[b]; n++;
+      }
+      for (const b in acc) acc[b] /= n; return acc;
+    });
+    verts.forEach((v, k) => (v.w = nw[k]));
+  }
+  // 삼각형: 그림이 있는 칸만, 칸 가운데의 부위로 뼈를 정한다
+  tris = [];
+  const opaqueNear = (x0, y0) => {
+    for (let y = y0; y < y0 + G && y < H; y += 3) for (let x = x0; x < x0 + G && x < W; x += 3) if (!alpha[y * W + x]) return true;
+    return false;
+  };
+  for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
+    if (!opaqueNear(i * G, j * G)) continue;
+    const a = j * cols + i, b = a + 1, c = a + cols, d = c + 1;
+    for (const t of [[a, b, d], [a, d, c]]) {
+      const cx = (verts[t[0]].p[0] + verts[t[1]].p[0] + verts[t[2]].p[0]) / 3;
+      const cy = (verts[t[0]].p[1] + verts[t[1]].p[1] + verts[t[2]].p[1]) / 3;
+      const bone = regionOf([cx, cy]);
+      // 이 삼각형의 꼭짓점 무게: 이어 붙인 뼈만 남긴다
+      const ws = t.map((k) => {
+        const w = {}; let s = 0;
+        for (const n in verts[k].w) if (joined(bone, n) && verts[k].w[n] > 0) { w[n] = verts[k].w[n]; s += w[n]; }
+        if (s < 1e-6) return { [bone]: 1 };
+        for (const n in w) w[n] /= s; return w;
+      });
+      tris.push({ t, bone, ws, z: BONES[bone].z });
+    }
+  }
+  tris.sort((p, q) => p.z - q.z);
+}
+
+// ---- 뼈 계산: 각도(도, 화면 시계방향 +), 이동 ----
+function mat(a, tx, ty) { const c = Math.cos(a), s = Math.sin(a); return [c, s, -s, c, tx, ty]; }
+function mul(m, n) { return [m[0]*n[0]+m[2]*n[1], m[1]*n[0]+m[3]*n[1], m[0]*n[2]+m[2]*n[3], m[1]*n[2]+m[3]*n[3], m[0]*n[4]+m[2]*n[5]+m[4], m[1]*n[4]+m[3]*n[5]+m[5]]; }
+function apply(m, p) { return [m[0]*p[0]+m[2]*p[1]+m[4], m[1]*p[0]+m[3]*p[1]+m[5]]; }
+function boneMats(pose) {
+  const M = {};
+  const get = (n) => {
+    if (M[n]) return M[n];
+    const b = BONES[n]; const [px, py] = b.pivot; const a = ((pose[n] || 0) * Math.PI) / 180;
+    // 관절 기준 회전: T(p) R T(-p), root 는 이동도
+    let local = mul(mat(a, px, py), [1, 0, 0, 1, -px, -py]);
+    if (n === 'root') local = mul([1, 0, 0, 1, pose.x || 0, pose.y || 0], local);
+    M[n] = b.parent ? mul(get(b.parent), local) : local; return M[n];
+  };
+  for (const n in BONES) get(n); return M;
+}
+
+function drawTri(ctx, s, d) {
+  // 원본 삼각형 s 를 화면 삼각형 d 로 (경계 틈을 막으려 조금 키워서 자른다)
+  const cx = (d[0][0] + d[1][0] + d[2][0]) / 3, cy = (d[0][1] + d[1][1] + d[2][1]) / 3;
+  ctx.save(); ctx.beginPath();
+  d.forEach(([x, y], i) => { const dx = x - cx, dy = y - cy, l = Math.hypot(dx, dy) || 1; const e = 0.9 / l; (i ? ctx.lineTo : ctx.moveTo).call(ctx, x + dx * e, y + dy * e); });
+  ctx.closePath(); ctx.clip();
+  const [x0, y0] = s[0], [x1, y1] = s[1], [x2, y2] = s[2];
+  const [u0, v0] = d[0], [u1, v1] = d[1], [u2, v2] = d[2];
+  const den = x0 * (y1 - y2) + x1 * (y2 - y0) + x2 * (y0 - y1);
+  if (Math.abs(den) < 1e-6) { ctx.restore(); return; }
+  const a = (u0 * (y1 - y2) + u1 * (y2 - y0) + u2 * (y0 - y1)) / den;
+  const b = (v0 * (y1 - y2) + v1 * (y2 - y0) + v2 * (y0 - y1)) / den;
+  const c = (u0 * (x2 - x1) + u1 * (x0 - x2) + u2 * (x1 - x0)) / den;
+  const dd = (v0 * (x2 - x1) + v1 * (x0 - x2) + v2 * (x1 - x0)) / den;
+  const e = (u0 * (x1 * y2 - x2 * y1) + u1 * (x2 * y0 - x0 * y2) + u2 * (x0 * y1 - x1 * y0)) / den;
+  const f = (v0 * (x1 * y2 - x2 * y1) + v1 * (x2 * y0 - x0 * y2) + v2 * (x0 * y1 - x1 * y0)) / den;
+  ctx.transform(a, b, c, dd, e, f); ctx.drawImage(img, 0, 0); ctx.restore();
+}
+
+// 한 자세를 원본 크기 캔버스(큰 여백)에 그린다
+const PAD = 500;
+function renderPose(pose) {
+  const c = document.createElement('canvas'); c.width = W + PAD * 2; c.height = H + PAD * 2;
+  const ctx = c.getContext('2d'); ctx.translate(PAD, PAD);
+  const M = boneMats(pose);
+  // 어깨 빈자리 메우기 (몸통을 따라 움직임)
+  ctx.save(); const mt = M.torso; ctx.transform(mt[0], mt[1], mt[2], mt[3], mt[4], mt[5]);
+  ctx.fillStyle = '#2b201d'; ctx.beginPath(); PATCH.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.fill(); ctx.restore();
+  for (const tr of tris) {
+    const s = tr.t.map((k) => verts[k].p);
+    const d = tr.t.map((k, i) => {
+      let x = 0, y = 0; for (const n in tr.ws[i]) { const q = apply(M[n], verts[k].p); x += q[0] * tr.ws[i][n]; y += q[1] * tr.ws[i][n]; }
+      return [x, y];
+    });
+    drawTri(ctx, s, d);
+  }
+  return c;
+}
+
+// ---- 동작 ----
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => t * t * (3 - 2 * t);
+function runPose(t) {
+  const p = t * Math.PI * 2, s = Math.sin(p);
+  return {
+    x: 0, y: -14 * Math.abs(Math.cos(p)) + 6,
+    torso: -5 + 2 * Math.sin(2 * p), head: 4 - 2 * Math.sin(2 * p),
+    thighL: 30 * s, shinL: -38 * Math.max(0, -Math.sin(p - 0.6)),
+    thighR: -30 * s, shinR: -38 * Math.max(0, Math.sin(p - 0.6)),
+    upperR: -14 * s, foreR: 6 - 6 * s, sword: 0,
+    armL: 16 * s, cape: -8 - 6 * Math.sin(2 * p + 1),
+  };
+}
+const ATK = [ // [시간, 자세]
+  [0.0, { torso: 0, head: 0, upperR: 0, foreR: 0, sword: 0, x: 0, thighL: 0, thighR: 0, armL: 0, cape: 0 }],
+  [0.32, { torso: 7, head: -4, upperR: -150, foreR: -25, sword: -25, x: 10, thighL: -6, thighR: 8, armL: 12, cape: 4 }],
+  [0.45, { torso: 8, head: -5, upperR: -158, foreR: -28, sword: -30, x: 12, thighL: -6, thighR: 8, armL: 14, cape: 6 }],
+  [0.62, { torso: -12, head: 8, upperR: 35, foreR: 10, sword: 25, x: -26, thighL: 18, thighR: -16, armL: -10, cape: -14 }],
+  [0.78, { torso: -10, head: 7, upperR: 50, foreR: 14, sword: 30, x: -24, thighL: 16, thighR: -14, armL: -8, cape: -10 }],
+  [1.0, { torso: 0, head: 0, upperR: 0, foreR: 0, sword: 0, x: 0, thighL: 0, thighR: 0, armL: 0, cape: 0 }],
+];
+function atkPose(t) {
+  let i = 0; while (i < ATK.length - 2 && t > ATK[i + 1][0]) i++;
+  const [t0, a] = ATK[i], [t1, b] = ATK[i + 1]; const k = ease(Math.min(1, Math.max(0, (t - t0) / (t1 - t0))));
+  const o = {}; for (const n in a) o[n] = lerp(a[n], b[n] ?? 0, k); return o;
+}
+
+// 게임 칸으로 줄이기: 원본 → 칸 (발이 FEET 위치)
+const CELL = 224, SCALE = 0.103, FEET = [112, 166], SRC_FEET = [560, 1180];
+function toCell(big, flip) {
+  // 반씩 줄여서 부드럽게
+  let c = big, s = 1;
+  while (s * 0.5 > SCALE) {
+    const n = document.createElement('canvas'); n.width = Math.ceil(c.width / 2); n.height = Math.ceil(c.height / 2);
+    const x = n.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, n.width, n.height); c = n; s *= 0.5;
+  }
+  const out = document.createElement('canvas'); out.width = CELL; out.height = CELL;
+  const x = out.getContext('2d'); x.imageSmoothingQuality = 'high';
+  const k = SCALE / s;
+  if (flip) { x.translate(CELL, 0); x.scale(-1, 1); }
+  x.translate(FEET[0] - (SRC_FEET[0] + PAD) * SCALE, FEET[1] - (SRC_FEET[1] + PAD) * SCALE);
+  x.drawImage(c, 0, 0, c.width * k, c.height * k);
+  return out;
+}
+
+let ready;
+window.RIG = { renderPose, runPose, atkPose, toCell, CELL };
+ready = new Promise((res) => {
+  const im = new Image(); im.onload = () => {
+    W = im.width; H = im.height; img = cutBackground(im); buildMesh();
+    document.getElementById('info').textContent = `ok tris=${tris.length}`;
+    // 부위 색 확인
+    const L = document.getElementById('labels').getContext('2d'); L.drawImage(img, 0, 0, 627, 627);
+    const col = { torso:'#f00', head:'#0f0', cape:'#00f', upperR:'#ff0', foreR:'#f0f', sword:'#0ff', armL:'#fa0', thighL:'#a0f', shinL:'#0a5', thighR:'#5a0', shinR:'#a50' };
+    L.globalAlpha = 0.35; for (const tr of tris) { const [a, b, c] = tr.t.map((k) => verts[k].p); L.fillStyle = col[tr.bone]; L.beginPath(); L.moveTo(a[0]/2, a[1]/2); L.lineTo(b[0]/2, b[1]/2); L.lineTo(c[0]/2, c[1]/2); L.fill(); }
+    res();
+  }; im.src = SRC + '?v=' + Date.now();
+});
+window.RIG.ready = ready;
+
+// 미리보기: 달리기 → 공격 반복
+let t0 = performance.now();
+const cache = {};
+async function loop() {
+  await ready;
+  const V = document.getElementById('view').getContext('2d');
+  const tick = () => {
+    const el = (performance.now() - t0) / 1000;
+    const cyc = el % 3; let key, pose;
+    if (cyc < 1.6) { const f = Math.floor((cyc / 0.8) * 16) % 16; key = 'r' + f; pose = () => runPose(f / 16); }
+    else { const f = Math.min(15, Math.floor(((cyc - 1.6) / 0.8) * 16)); key = 'a' + f; pose = () => atkPose(f / 15); }
+    if (!cache[key]) cache[key] = toCell(renderPose(pose()), false);
+    V.clearRect(0, 0, 448, 448); V.drawImage(cache[key], 0, 0, 448, 448);
+    requestAnimationFrame(tick);
+  };
+  tick();
+}
+if (!location.search.includes('nopreview')) loop();
+</script>
+</body></html>
